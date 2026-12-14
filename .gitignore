@@ -19,6 +19,10 @@ build/
 *.log
 *.tmp
 *.bak
+*.local
+*.local.*
+*.zip
+*.tgz
 
 # Local environment and credentials
 .env
@@ -31,6 +35,8 @@ build/
 .aws/
 secrets/
 secrets.*
+tokens.*
+*.token
 credentials.*
 *.pem
 *.key

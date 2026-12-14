@@ -1,172 +1,443 @@
 <!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ЗАГОРОД — демонстрационный каталог коттеджных посёлков и земельных участков в Самаре и Самарской области. Подбор по цене, району и площади.">
-  <meta name="theme-color" content="#f6f5ef">
-  <meta name="robots" content="noindex">
-  <title>ЗАГОРОД — посёлки и участки Самарской области</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="data.js"></script>
-  <script defer src="app.js"></script>
-</head>
-<body id="top">
-<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.2-8 12-8 12s-8-6.8-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
-  <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
-  <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
-  <symbol id="ne" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
-  <symbol id="find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></symbol>
-  <symbol id="sort" viewBox="0 0 24 24"><path d="M7 21V3m-4 4 4-4 4 4m6-4v18m-4-4 4 4 4-4"/></symbol>
-  <symbol id="map-icon" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></symbol>
-  <symbol id="grid-icon" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
-  <symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4"/></symbol>
-  <symbol id="sliders" viewBox="0 0 24 24"><path d="M2 7h5m5 0h10M2 17h10m5 0h5"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
-</svg>
-<header>
-  <div class="wrap bar">
-    <a class="brand" href="#top">ЗАГОРОД</a>
-    <div class="region">
-      <button id="region" aria-expanded="false" aria-controls="regions"><svg><use href="#pin"/></svg><span>Самара</span><svg class="chevron"><use href="#down"/></svg></button>
-      <div class="pop" id="regions" hidden>
-        <strong>Регион поиска</strong>
-        <button data-region="" aria-pressed="true">Самара и область</button>
-        <button data-region="Волжский">Волжский район</button>
-        <button data-region="Красноярский">Красноярский район</button>
-        <button data-region="Кинельский">Кинельский район</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="ЗАГОРОД — демонстрационный каталог коттеджных посёлков и земельных участков в Самаре и Самарской области. Подбор по цене, району и площади."
+    />
+    <meta name="theme-color" content="#f6f5ef" />
+    <meta name="robots" content="noindex" />
+    <title>ЗАГОРОД — посёлки и участки Самарской области</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="ЗАГОРОД" />
+    <meta property="og:title" content="ЗАГОРОД — посёлки и участки Самарской области" />
+    <meta
+      property="og:description"
+      content="Демонстрационный каталог загородной недвижимости с подбором участков по площади, цене и району. Объекты и цены вымышлены."
+    />
+    <meta property="og:url" content="https://nekislij1.github.io/zagorod/" />
+    <meta property="og:image" content="https://nekislij1.github.io/zagorod/assets/home.webp" />
+    <meta property="og:image:alt" content="Дом с террасой среди сосен. Демонстрационная иллюстрация" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "inLanguage": "ru",
+        "url": "https://nekislij1.github.io/zagorod/",
+        "name": "ЗАГОРОД — посёлки и участки Самарской области",
+        "description": "Демонстрационный каталог вымышленных посёлков и участков в Самарской области.",
+        "image": "https://nekislij1.github.io/zagorod/assets/home.webp"
+      }
+    </script>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="data.js"></script>
+    <script defer src="catalog.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body id="top">
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5.2-8 12-8 12s-8-6.8-8-12a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.8" />
+      </symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" /></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" /></symbol>
+      <symbol id="ne" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15" /></symbol>
+      <symbol id="find" viewBox="0 0 24 24">
+        <circle cx="10.5" cy="10.5" r="7.5" />
+        <path d="m16 16 6 6" />
+      </symbol>
+      <symbol id="sort" viewBox="0 0 24 24"><path d="M7 21V3m-4 4 4-4 4 4m6-4v18m-4-4 4 4 4-4" /></symbol>
+      <symbol id="map-icon" viewBox="0 0 24 24">
+        <path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17" />
+      </symbol>
+      <symbol id="grid-icon" viewBox="0 0 24 24">
+        <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m4 4 16 16M4 20 20 4" /></symbol>
+      <symbol id="sliders" viewBox="0 0 24 24">
+        <path d="M2 7h5m5 0h10M2 17h10m5 0h5" />
+        <circle cx="9.5" cy="7" r="2.5" />
+        <circle cx="14.5" cy="17" r="2.5" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top">ЗАГОРОД</a>
+        <div class="region">
+          <button id="region" aria-expanded="false" aria-controls="regions">
+            <svg aria-hidden="true"><use href="#pin" /></svg>
+            <span>Самара</span>
+            <svg class="chevron"><use href="#down" /></svg>
+          </button>
+          <div class="pop" id="regions" hidden>
+            <strong>Регион поиска</strong>
+          </div>
+        </div>
+        <nav id="nav" aria-label="Основная навигация">
+          <a href="#catalog" data-mode="village">Каталог посёлков</a>
+          <a href="#plots" data-mode="land">Земельные участки</a>
+          <a href="#about">О проекте</a>
+          <a href="#contacts">Контакты</a>
+          <button class="primary mobile" data-request>
+            Подобрать участок
+            <svg aria-hidden="true"><use href="#ne" /></svg>
+          </button>
+        </nav>
+        <button class="primary desktop" data-request>
+          Подобрать участок
+          <svg aria-hidden="true"><use href="#ne" /></svg>
+        </button>
+        <button class="burger" aria-controls="nav" aria-label="Меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
       </div>
-    </div>
-    <nav id="nav" aria-label="Основная навигация">
-      <a href="#catalog" data-mode="village">Каталог посёлков</a>
-      <a href="#catalog" data-mode="land">Земельные участки</a>
-      <a href="#about">О проекте</a>
-      <a href="#contacts">Контакты</a>
-      <button class="primary mobile" data-request>Подобрать участок <svg><use href="#ne"/></svg></button>
-    </nav>
-    <button class="primary desktop" data-request>Подобрать участок <svg><use href="#ne"/></svg></button>
-    <button class="burger" aria-controls="nav" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
-  </div>
-</header>
-<main>
-  <section class="hero" aria-labelledby="headline">
-    <div class="intro">
-      <h1 id="headline">Найдите <br>своё место <br><span>за городом</span></h1>
-      <p>Коттеджные посёлки и земельные участки<br class="wide"> в&nbsp;Самаре и Самарской области</p>
-    </div>
-    <div class="showcase" aria-label="Избранные посёлки" role="region">
-      <img src="assets/home.webp" fetchpriority="high" alt="Дом с террасой среди сосен">
-      <div class="photo-bar">
-        <button class="caption"><svg><use href="#pin"/></svg><span>Сосновый бор</span><svg><use href="#ne"/></svg></button>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="headline">
+        <div class="intro">
+          <h1 id="headline">
+            Найдите
+            <br />
+            своё место
+            <br />
+            <span>за городом</span>
+          </h1>
+          <p>
+            Коттеджные посёлки и земельные участки
+            <br class="wide" />
+            в&nbsp;Самаре и Самарской области
+          </p>
+        </div>
+        <div class="showcase" aria-label="Избранные посёлки" role="region">
+          <picture>
+            <source
+              type="image/avif"
+              sizes="(max-width: 700px) 100vw, 59vw"
+              srcset="
+                assets/responsive/home-480.avif   480w,
+                assets/responsive/home-768.avif   768w,
+                assets/responsive/home-1024.avif 1024w,
+                assets/responsive/home-1280.avif 1280w,
+                assets/responsive/home-1536.avif 1536w
+              "
+            />
+            <img
+              src="assets/home.webp"
+              width="1536"
+              height="1024"
+              sizes="(max-width: 700px) 100vw, 59vw"
+              srcset="
+                assets/responsive/home-480.webp   480w,
+                assets/responsive/home-768.webp   768w,
+                assets/responsive/home-1024.webp 1024w,
+                assets/responsive/home-1280.webp 1280w,
+                assets/home.webp                 1536w
+              "
+              fetchpriority="high"
+              alt="Дом с террасой среди сосен"
+            />
+          </picture>
+          <div class="photo-bar">
+            <button class="caption" aria-haspopup="dialog">
+              <svg aria-hidden="true"><use href="#pin" /></svg>
+              <span aria-live="polite"></span>
+              <svg aria-hidden="true"><use href="#ne" /></svg>
+            </button>
+            <div class="controls"></div>
+          </div>
+        </div>
+      </section>
+      <section class="search" aria-label="Поиск по каталогу">
+        <div class="wrap">
+          <button class="mobile primary open-filters" aria-haspopup="dialog">
+            <svg aria-hidden="true"><use href="#sliders" /></svg>
+            Подобрать по параметрам
+          </button>
+          <div id="filter-slot">
+            <form id="filters">
+              <div class="field" data-field="mode"></div>
+              <div class="field" data-field="district"></div>
+              <div class="field range" data-field="price"></div>
+              <div class="field range" data-field="area"></div>
+              <button type="submit" class="primary search-btn">
+                <svg aria-hidden="true"><use href="#find" /></svg>
+                <span>Найти</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section class="wrap catalog" id="catalog" tabindex="-1" aria-label="Каталог недвижимости">
+        <div class="tools" id="plots">
+          <h2>
+            Каталог
+            <sup id="total" aria-live="polite"></sup>
+          </h2>
+          <div class="modes" role="group" aria-label="Тип объекта">
+            <button data-mode="village" aria-pressed="true">Посёлки</button>
+            <button data-mode="land" aria-pressed="false">Участки</button>
+          </div>
+          <label class="sorting" title="Сортировка">
+            <svg aria-hidden="true"><use href="#sort" /></svg>
+            <span>По умолчанию</span>
+            <select aria-label="Сортировка">
+              <option value="default">По умолчанию</option>
+              <option value="asc">Сначала дешевле</option>
+              <option value="desc">Сначала дороже</option>
+            </select>
+          </label>
+          <button id="switch-view" aria-controls="cards map-view">
+            <svg aria-hidden="true"><use href="#map-icon" /></svg>
+            На карте
+          </button>
+        </div>
+        <div id="active" hidden>
+          <span></span>
+          <button class="reset">
+            Сбросить фильтры
+            <svg aria-hidden="true"><use href="#close" /></svg>
+          </button>
+        </div>
+        <template id="card-template">
+          <article>
+            <div class="picture"><img alt="" loading="lazy" decoding="async" /></div>
+            <h3></h3>
+            <p>
+              <svg aria-hidden="true"><use href="#pin" /></svg>
+              <span></span>
+            </p>
+            <div class="spec">
+              <strong></strong>
+              <span></span>
+            </div>
+            <button class="text-link" aria-haspopup="dialog">
+              Подробнее
+              <svg aria-hidden="true"><use href="#ne" /></svg>
+            </button>
+          </article>
+        </template>
+        <div id="cards" aria-busy="true"></div>
+        <section id="map-view" hidden aria-label="Объекты на карте">
+          <p class="map-note">Демонстрационная карта. Расположение объектов условное.</p>
+          <div class="map-layout">
+            <div class="map-canvas">
+              <svg class="terrain" viewBox="0 0 900 550" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <pattern
+                    id="blocks"
+                    width="32"
+                    height="45"
+                    patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(-28)"
+                  >
+                    <rect width="29" height="42" fill="#dbdcd2" />
+                    <path d="M0 21h29M14 0v42" stroke="#f3f2e9" stroke-width="1" />
+                  </pattern>
+                  <path
+                    id="roads"
+                    d="M-10 251Q128 230 232 284L337 336Q434 368 504 331T668 277Q742 271 912 170M306 570L356 443Q384 412 415 350L474 247Q485 211 535 169T581 -10M322 325L348 202Q363 165 415 154T537 108L673 63 732 -10M907 524L782 422 694 401Q617 390 514 327M743 440L723 362 683 273 634 138 573 93"
+                  />
+                </defs>
+                <path
+                  fill="#d8e2ce"
+                  d="M0 0h182Q151 59 106 88T0 191ZM375 0h198L497 105 424 130 359 111 317 43ZM613 0h287v104L819 188 722 123 685 143 596 85ZM900 287v214L810 418 742 394 703 291Q810 313 842 252ZM0 324L93 303 175 378 144 445 216 550H0Z"
+                />
+                <path
+                  fill="#e1e8d7"
+                  d="M0 213L102 130 194 147 149 241 81 265 0 253ZM360 174L422 161 451 235 391 259 340 234ZM535 190L621 102 676 256 594 268 518 235ZM424 550L459 451 547 393 659 431 701 550Z"
+                />
+                <path
+                  fill="#bed7db"
+                  d="M166 -5Q227 41 194 110C159 168 85 196 146 290S292 351 272 415 184 529 228 560H317C266 486 353 422 327 384S198 311 204 237 290 150 263 92 268 32 235 -5Z"
+                />
+                <path
+                  fill="#e2ebdb"
+                  d="M176 194Q124 243 191 285Q170 244 176 194M277 476Q304 438 309 409Q287 422 277 476"
+                />
+                <path
+                  d="M910 376Q848 420 809 384T731 387 661 397 589 417 508 433 442 426 315 416"
+                  fill="none"
+                  stroke="#bed7db"
+                  stroke-width="10"
+                />
+                <path
+                  fill="url(#blocks)"
+                  d="M222 239L297 175 385 206 417 281 485 296 472 352 426 393 349 388 273 334 229 302Z"
+                />
+                <g stroke="#fff" fill="none" stroke-width="3">
+                  <path
+                    d="M0 177L70 116 165 125M79 0L128 120 62 214 159 343 152 465 65 550M290 0L313 86 372 117 441 74 472 0M315 86L264 144 285 198 433 348 476 395 542 406 639 550M211 220L334 371 437 364 504 364 570 440 576 550M250 182L377 355 475 316 516 226 677 267 765 134 805 0M545 167L627 198 671 155 778 177 900 53M390 550L537 458 724 364 876 320 900 346M659 550L694 401 670 276M774 226L835 275 900 272M433 154L489 208 573 238 616 377M0 402L156 366 178 297"
+                  />
+                  <use href="#roads" stroke="#d7d4c7" stroke-width="9" />
+                  <use href="#roads" stroke-width="6" />
+                </g>
+              </svg>
+              <span class="city">Самара</span>
+              <span class="river">Волга</span>
+              <div id="markers" role="group" aria-label="Выберите объект"></div>
+            </div>
+            <div id="map-info" aria-live="polite" aria-atomic="true">
+              <img alt="" decoding="async" />
+              <div>
+                <h3></h3>
+                <p></p>
+                <strong></strong>
+                <span class="map-size"></span>
+                <button class="text-link" aria-haspopup="dialog">
+                  Подробнее
+                  <svg aria-hidden="true"><use href="#ne" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div id="empty" hidden>
+          <h3>Совпадений нет</h3>
+          <p>Попробуйте другой район или расширьте диапазон поиска.</p>
+          <button class="primary reset">Сбросить фильтры</button>
+        </div>
+      </section>
+      <section class="wrap editorial" id="about">
+        <img
+          loading="lazy"
+          src="assets/river.webp"
+          width="758"
+          height="502"
+          decoding="async"
+          sizes="(max-width: 700px) 90vw, 45vw"
+          srcset="
+            assets/responsive/river-448.webp 448w,
+            assets/responsive/river-640.webp 640w,
+            assets/river.webp                758w
+          "
+          alt="Тропа над Волгой в тени сосен"
+        />
+        <div>
+          <small>О проекте</small>
+          <h2>Жизнь за городом</h2>
+          <p>
+            Выйти из дома прямо на лесную тропу, вырастить свою первую яблоню или каждый вечер спускаться к
+            реке. У каждого есть своя причина переехать за город.
+          </p>
+          <p>
+            В каталоге «Загород» можно сравнить посёлки рядом с Самарой по расстоянию до города, площади земли
+            и стоимости участка.
+          </p>
+          <button class="text-link" data-request>
+            Подобрать участок
+            <svg aria-hidden="true"><use href="#ne" /></svg>
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer id="contacts">
+      <div class="wrap">
+        <div class="foot-top">
+          <a class="brand" href="#top">ЗАГОРОД</a>
+          <div>
+            Контакты
+            <span>Самара · hello@zagorod.example</span>
+          </div>
+          <button data-request>
+            Оставить заявку
+            <svg aria-hidden="true"><use href="#ne" /></svg>
+          </button>
+        </div>
+        <p>
+          Демонстрационная версия. Объекты, цены и контакты вымышлены. Изображения созданы с помощью ИИ и не
+          показывают реальные объекты продажи.
+        </p>
+      </div>
+    </footer>
+    <dialog id="filter-dialog" aria-labelledby="filter-title">
+      <div>
+        <h2 id="filter-title">Параметры поиска</h2>
+        <button class="dismiss" aria-label="Закрыть">
+          <svg aria-hidden="true"><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="mobile-slot"></div>
+      <button class="reset">Сбросить фильтры</button>
+    </dialog>
+    <dialog id="detail" aria-labelledby="detail-title">
+      <button class="dismiss" aria-label="Закрыть">
+        <svg aria-hidden="true"><use href="#close" /></svg>
+      </button>
+      <div class="gallery" aria-label="Галерея объекта" role="region">
+        <img alt="" />
         <div class="controls"></div>
       </div>
-    </div>
-  </section>
-  <section class="search" aria-label="Поиск по каталогу">
-    <div class="wrap">
-      <button class="mobile primary open-filters"><svg><use href="#sliders"/></svg>Подобрать по параметрам</button>
-      <div id="filter-slot">
-        <form id="filters">
-          <div class="field" data-field="mode"></div>
-          <div class="field" data-field="district"></div>
-          <div class="field range" data-field="price"></div>
-          <div class="field range" data-field="area"></div>
-          <button type="submit" class="primary search-btn"><svg><use href="#find"/></svg><span>Найти</span></button>
-        </form>
-      </div>
-    </div>
-  </section>
-  <section class="wrap catalog" id="catalog" aria-label="Каталог недвижимости">
-    <div class="tools">
-      <h2>Каталог <sup id="total" aria-live="polite"></sup></h2>
-      <div class="modes" role="group" aria-label="Тип объекта">
-        <button data-mode="village" aria-pressed="true">Посёлки</button>
-        <button data-mode="land" aria-pressed="false">Участки</button>
-      </div>
-      <label class="sorting" title="Сортировка"><svg><use href="#sort"/></svg><span>По умолчанию</span>
-        <select aria-label="Сортировка">
-          <option value="default">По умолчанию</option>
-          <option value="asc">Сначала дешевле</option>
-          <option value="desc">Сначала дороже</option>
-        </select>
-      </label>
-      <button id="switch-view" aria-controls="cards map-view"><svg><use href="#map-icon"/></svg>На карте</button>
-    </div>
-    <div id="active" hidden><span></span><button class="reset">Сбросить фильтры <svg><use href="#close"/></svg></button></div>
-    <div id="cards"></div>
-    <section id="map-view" hidden aria-label="Объекты на карте">
-      <p class="map-note">Демонстрационная карта. Расположение объектов условное.</p>
-      <div class="map-layout">
-        <div class="map-canvas">
-          <svg class="terrain" viewBox="0 0 900 550" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <pattern id="blocks" width="32" height="45" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
-                <rect width="29" height="42" fill="#dbdcd2"/>
-                <path d="M0 21h29M14 0v42" stroke="#f3f2e9" stroke-width="1"/>
-              </pattern>
-              <path id="roads" d="M-10 251Q128 230 232 284L337 336Q434 368 504 331T668 277Q742 271 912 170M306 570L356 443Q384 412 415 350L474 247Q485 211 535 169T581 -10M322 325L348 202Q363 165 415 154T537 108L673 63 732 -10M907 524L782 422 694 401Q617 390 514 327M743 440L723 362 683 273 634 138 573 93"/>
-            </defs>
-            <path fill="#d8e2ce" d="M0 0h182Q151 59 106 88T0 191ZM375 0h198L497 105 424 130 359 111 317 43ZM613 0h287v104L819 188 722 123 685 143 596 85ZM900 287v214L810 418 742 394 703 291Q810 313 842 252ZM0 324L93 303 175 378 144 445 216 550H0Z"/>
-            <path fill="#e1e8d7" d="M0 213L102 130 194 147 149 241 81 265 0 253ZM360 174L422 161 451 235 391 259 340 234ZM535 190L621 102 676 256 594 268 518 235ZM424 550L459 451 547 393 659 431 701 550Z"/>
-            <path fill="#bed7db" d="M166 -5Q227 41 194 110C159 168 85 196 146 290S292 351 272 415 184 529 228 560H317C266 486 353 422 327 384S198 311 204 237 290 150 263 92 268 32 235 -5Z"/>
-            <path fill="#e2ebdb" d="M176 194Q124 243 191 285Q170 244 176 194M277 476Q304 438 309 409Q287 422 277 476"/>
-            <path d="M910 376Q848 420 809 384T731 387 661 397 589 417 508 433 442 426 315 416" fill="none" stroke="#bed7db" stroke-width="10"/>
-            <path fill="url(#blocks)" d="M222 239L297 175 385 206 417 281 485 296 472 352 426 393 349 388 273 334 229 302Z"/>
-            <g stroke="#fff" fill="none" stroke-width="3">
-              <path d="M0 177L70 116 165 125M79 0L128 120 62 214 159 343 152 465 65 550M290 0L313 86 372 117 441 74 472 0M315 86L264 144 285 198 433 348 476 395 542 406 639 550M211 220L334 371 437 364 504 364 570 440 576 550M250 182L377 355 475 316 516 226 677 267 765 134 805 0M545 167L627 198 671 155 778 177 900 53M390 550L537 458 724 364 876 320 900 346M659 550L694 401 670 276M774 226L835 275 900 272M433 154L489 208 573 238 616 377M0 402L156 366 178 297"/>
-              <use href="#roads" stroke="#d7d4c7" stroke-width="9"/>
-              <use href="#roads" stroke-width="6"/>
-            </g>
-          </svg>
-          <span class="city">Самара</span><span class="river">Волга</span>
-          <div id="markers" role="group" aria-label="Выберите объект"></div>
+      <div class="info">
+        <small></small>
+        <h2 id="detail-title"></h2>
+        <p class="location"></p>
+        <div class="spec">
+          <strong></strong>
+          <span></span>
         </div>
-        <div id="map-info" aria-live="polite" aria-atomic="true"></div>
+        <p class="description"></p>
+        <h3>Коммуникации</h3>
+        <p class="utilities"></p>
+        <button class="primary">
+          Записаться на просмотр
+          <svg aria-hidden="true"><use href="#ne" /></svg>
+        </button>
+        <small>Демообъект. Изображения созданы с помощью ИИ.</small>
       </div>
-    </section>
-    <div id="empty" hidden><h3>Совпадений нет</h3><p>Попробуйте другой район или расширьте диапазон поиска.</p><button class="primary reset">Сбросить фильтры</button></div>
-  </section>
-  <section class="wrap editorial" id="about">
-    <img loading="lazy" src="assets/river.webp" alt="Тропа над Волгой в тени сосен">
-    <div>
-      <small>О проекте</small>
-      <h2>Жизнь за городом</h2>
-      <p>Выйти из дома прямо на лесную тропу, вырастить свою первую яблоню или каждый вечер спускаться к реке. У каждого есть своя причина переехать за город.</p>
-      <p>В каталоге «Загород» можно сравнить посёлки рядом с Самарой по расстоянию до города, площади земли и стоимости участка.</p>
-      <button class="text-link" data-request>Подобрать участок <svg><use href="#ne"/></svg></button>
-    </div>
-  </section>
-</main>
-<footer id="contacts">
-  <div class="wrap">
-    <div class="foot-top"><a class="brand" href="#top">ЗАГОРОД</a><div>Контакты <span>Самара · hello@zagorod.example</span></div><button data-request>Оставить заявку <svg><use href="#ne"/></svg></button></div>
-    <p>Демонстрационная версия. Объекты, цены и контакты вымышлены. Изображения созданы с помощью ИИ и не показывают реальные объекты продажи.</p>
-  </div>
-</footer>
-<dialog id="filter-dialog" aria-labelledby="filter-title">
-  <div class="sheet-head"><h2 id="filter-title">Параметры поиска</h2><button class="dismiss" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
-  <div id="mobile-slot"></div>
-  <button class="reset">Сбросить фильтры</button>
-</dialog>
-<dialog id="detail" aria-labelledby="detail-title">
-  <button class="dismiss" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
-  <div class="gallery" aria-label="Галерея объекта" role="region"><img alt=""><div class="controls"></div></div>
-  <div class="info"></div>
-</dialog>
-<dialog id="request" aria-labelledby="form-title">
-  <button class="dismiss" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
-  <h2 id="form-title"></h2>
-  <p id="subject"></p>
-  <form id="lead" method="dialog" novalidate>
-    <label>Имя<input name="person" autocomplete="given-name" placeholder="Как к вам обращаться" maxlength="70" required><small></small></label>
-    <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="24" required><small></small></label>
-    <label>Комментарий <span>· по желанию</span><textarea rows="3" name="comment" maxlength="600" placeholder="Что для вас важно?"></textarea></label>
-    <label class="consent"><input type="checkbox" name="agree" required>Даю согласие на обработку персональных данных<small></small></label>
-    <button class="primary" type="submit">Оставить заявку <svg><use href="#ne"/></svg></button>
-  </form>
-  <button id="done" class="primary" hidden>Готово</button>
-  <p class="notice">Демонстрационная версия. Данные не отправляются и не сохраняются.</p>
-</dialog>
-</body>
+    </dialog>
+    <dialog id="request" aria-describedby="demo-notice" aria-labelledby="form-title">
+      <button class="dismiss" aria-label="Закрыть">
+        <svg aria-hidden="true"><use href="#close" /></svg>
+      </button>
+      <h2 id="form-title" aria-live="polite"></h2>
+      <p id="subject"></p>
+      <form id="lead" method="dialog" novalidate>
+        <label>
+          Имя
+          <input
+            name="person"
+            autocomplete="given-name"
+            placeholder="Как к вам обращаться"
+            maxlength="70"
+            required
+          />
+          <small></small>
+        </label>
+        <label>
+          Телефон
+          <input
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            placeholder="+7 (___) ___-__-__"
+            maxlength="24"
+            required
+          />
+          <small></small>
+        </label>
+        <label>
+          Комментарий
+          <span>· по желанию</span>
+          <textarea rows="3" name="comment" maxlength="600" placeholder="Что для вас важно?"></textarea>
+        </label>
+        <label class="consent">
+          <input type="checkbox" name="agree" required />
+          Даю согласие на обработку персональных данных
+          <small></small>
+        </label>
+        <button class="primary" type="submit">
+          Оставить заявку
+          <svg aria-hidden="true"><use href="#ne" /></svg>
+        </button>
+      </form>
+      <button id="done" class="primary" hidden>Готово</button>
+      <p class="notice" id="demo-notice">Демонстрационная версия. Данные не отправляются и не сохраняются.</p>
+    </dialog>
+  </body>
 </html>
